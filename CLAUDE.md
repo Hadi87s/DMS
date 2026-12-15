@@ -1,3 +1,30 @@
+# DMS (dental clinic) — read first
+
+This is a dental clinic management system built on the Starship template below.
+DMS-specific rules that override the template:
+
+- **One app**: pages and the API live together. API = route handlers in `app/api/**` using `route()` from
+  `lib/server/http.ts` (auth, roles, yup validation). DB = Postgres via Drizzle (`db/schema.ts`, `db/index.ts`).
+  `apiClient` base URL is `/api`. The MSW mock API and the external `/api` rewrite were removed.
+- **Data hooks**: one file per feature in `lib/api/*.ts` (TanStack Query over `apiClient`). Response types in
+  `lib/types.ts`. Validation schemas in `lib/validation.ts` are shared by forms and the API.
+- **Language**: Arabic first (RTL). The server picks the language from the `dms_lang` cookie (`lib/serverLang.ts`).
+  Translations are bundled: `locales/{ar,en}/<feature>.json`, registered in `core/configs/i18n.ts` — add every
+  key to both languages. Keys are `t('<feature>.key')`. Never hardcode strings.
+- **Icons: Lucide only** (`lucide:<name>`). Bundled offline by `scripts/build-icons.mjs` (runs before dev/build;
+  run `npm run icons` after adding names). There is no Lucide tooth: use `components/brand/Logo` `TOOTH_PATH`.
+- **Never use emoji** in the UI, translations or demo data.
+- **Roles**: `admin` (doctor) and `staff` (assistant) — `lib/abilities/roles.ts`, routes in `routeMap.ts`,
+  API roles via `route(handler, { roles: ['admin'] })`. A 403 with code `FORBIDDEN` does not log the user out.
+- **Shared UI kit**: `components/kit/*` (fields, FormModal, ConfirmDialog, PatientPicker, CityPicker, ToothChart,
+  Money, StatusChip, PageHeader, EmptyState, useNewParam for `?new=1`).
+- **Look**: Launchfolio palette in `app/globals.css` (paper `#F7F6F2`, teal `#0F6B5C`, amber `#C2803A`),
+  Fraunces/Geist + IBM Plex Sans Arabic. Use logical CSS (ms/me/start/end) so RTL works.
+- **Money**: balance = billable treatments (`in_progress`, `done`) − payments. Planned treatments are a plan only.
+- **Dates**: date columns are `YYYY-MM-DD` strings; timestamps are grouped in `CLINIC_TZ` (Asia/Hebron).
+
+---
+
 # CLAUDE.md — Project Guide
 
 This project was scaffolded with [create-starship](https://github.com/starshiplabs/Starship). Every system below is **already built and wired up**. Check this file before writing any new code — the feature you need likely already exists.

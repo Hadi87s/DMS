@@ -1,0 +1,12 @@
+# Netlify: Next.js via Netlify's adapter (auto-detected), same setup as Kittnest web.
+# Set these in Netlify → Site configuration → Environment variables:
+#   DATABASE_URL   Neon pooled connection string
+#   AUTH_SECRET    long random string (openssl rand -base64 48)
+#   CLINIC_NAME    shown on the login page and in the sidebar
+#   CLINIC_TZ      Asia/Hebron
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

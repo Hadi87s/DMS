@@ -62,10 +62,14 @@ export async function loadUser(id: number): Promise<SessionUser | null> {
   return { id: u.id, name: u.name, email: u.email, role: u.role as Role }
 }
 
-/** The signed-in user for an API request: Bearer header first, else the access cookie (images). */
+/**
+ * The signed-in user for an API request: the Bearer header, or — for reads only (e.g. <img> requests
+ * for X-rays) — the access cookie. Writes always need the header, so a cookie alone can't change data.
+ */
 export async function getSessionUser(req: NextRequest): Promise<SessionUser | null> {
   const header = req.headers.get('authorization')
-  const token = header?.startsWith('Bearer ') ? header.slice(7) : req.cookies.get(ACCESS_COOKIE)?.value
+  const isRead = req.method === 'GET' || req.method === 'HEAD'
+  const token = header?.startsWith('Bearer ') ? header.slice(7) : isRead ? req.cookies.get(ACCESS_COOKIE)?.value : undefined
   if (!token) return null
   const id = await verifyToken(token, 'access')
   return id ? loadUser(id) : null
