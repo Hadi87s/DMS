@@ -47,6 +47,14 @@ export interface DataTableProps<T> {
   emptyContent?: ReactNode
   /** Extra nodes rendered at the end of the toolbar (e.g. an "Add" button). */
   toolbarEnd?: ReactNode
+  /** Extra nodes rendered next to the search box (e.g. filter chips). */
+  toolbarStart?: ReactNode
+  /** Called when a row is clicked / activated (e.g. open the record). */
+  onRowAction?: (row: T) => void
+  /** Initial sort (default: first column ascending). */
+  defaultSort?: { column: string; direction: 'ascending' | 'descending' }
+  /** Hide the "N results" counter. */
+  hideCount?: boolean
   /** Called with the set of selected row keys. */
   onSelectionChange?: (keys: Key[]) => void
   'aria-label'?: string

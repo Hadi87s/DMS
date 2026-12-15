@@ -1,0 +1,3 @@
+{
+  "status": { "scheduled": "Booked", "confirmed": "Confirmed", "done": "Done", "cancelled": "Cancelled", "no_show": "No-show" }
+}

@@ -1,13 +1,15 @@
 'use client'
 
 import { Sun, Moon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Button, Tooltip } from '@/components/ui'
 import { useToggleMode } from '@/core/hooks/useToggleMode'
 
 export default function ThemeToggle() {
+  const { t } = useTranslation()
   const { mode, toggleMode } = useToggleMode()
   const isDark = mode === 'dark'
-  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  const label = isDark ? t('common.lightMode') : t('common.darkMode')
 
   return (
     <Tooltip>

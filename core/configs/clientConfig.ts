@@ -3,7 +3,8 @@ const authConfig = {
   // ** API Configuration
   baseURL: '/api',
   loginEndpoint: '/auth/login',
-  signupEndpoint: '/auth/signup',
+  signupEndpoint: '/auth/signup', // not used: accounts are created by an admin in Settings
+  logoutEndpoint: '/auth/logout',
   refreshEndpoint: '/auth/refresh',
 
   // ** Storage Keys
@@ -13,7 +14,7 @@ const authConfig = {
 
   // ** Routes
   loginPageURL: '/login',
-  homePageURL: '/home',
+  homePageURL: '/dashboard',
 
   // ** Request Configuration
   requestTimeout: 15000, // 15 seconds

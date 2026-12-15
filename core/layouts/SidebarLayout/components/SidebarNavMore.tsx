@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 import { AnimatePresence } from 'framer-motion'
 import { MoreHorizontal } from 'lucide-react'
-import { Icon } from '@iconify/react'
+import Icon from '@/components/icon/Icon'
 import { Tooltip } from '@/components/ui'
 import { useSidebar } from '../SidebarContext'
 import SidebarAnimatedLabel from './SidebarAnimatedLabel'

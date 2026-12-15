@@ -7,7 +7,8 @@ import { X } from 'lucide-react'
 import { Button, Tooltip } from '@/components/ui'
 import { useSidebar } from '../SidebarContext'
 import { useRouter } from 'next/navigation'
-import Image from 'next/image'
+import Logo from '@/components/brand/Logo'
+import { useTranslation } from 'react-i18next'
 import useLanguage from '@/core/hooks/useLanguage'
 import { useIsMobile } from '@/core/hooks/useIsMobile'
 
@@ -16,7 +17,8 @@ interface SidebarLogoProps {
   appName?: string
 }
 
-export default function SidebarLogo({ appName = 'Starship' }: SidebarLogoProps) {
+export default function SidebarLogo({ appName = '' }: SidebarLogoProps) {
+  const { t } = useTranslation()
   const { isCollapsed, setIsMobileOpen } = useSidebar()
   const isMobile = useIsMobile()
   const router = useRouter()
@@ -31,12 +33,12 @@ export default function SidebarLogo({ appName = 'Starship' }: SidebarLogoProps) 
   return (
     <div
       className="flex flex-row items-center overflow-hidden flex-shrink-0 h-[52px] gap-[6px] px-4 border-b border-border cursor-pointer"
-      onClick={() => router.push('/')}
+      onClick={() => router.push('/dashboard')}
     >
       <Tooltip isDisabled={!isCollapsed}>
         <Tooltip.Trigger>
           <div className="flex items-center justify-center flex-shrink-0 w-9 h-9">
-            <Image src="/starship-mark.svg" alt={appName} width={36} height={36} style={{ display: 'block' }} />
+            <Logo size={34} />
           </div>
         </Tooltip.Trigger>
         <Tooltip.Content placement="right">{appName}</Tooltip.Content>
@@ -52,9 +54,9 @@ export default function SidebarLogo({ appName = 'Starship' }: SidebarLogoProps) 
             transition={{ duration: 0.18, ease: 'easeInOut' }}
             style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}
           >
-            <p className="text-sm font-bold truncate">{appName}</p>
+            <p className="text-sm font-semibold truncate" style={{ fontFamily: 'var(--font-heading)' }}>{appName}</p>
             {cmdKey && (
-              <span className="text-xs text-muted truncate block">{cmdKey} to search</span>
+              <span className="text-xs text-muted truncate block">{t('nav.searchHint', { key: cmdKey })}</span>
             )}
           </motion.div>
         )}

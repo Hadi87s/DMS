@@ -1,0 +1,95 @@
+{
+  "appName": "Dental Clinic",
+  "appTagline": "Dental clinic management: patients, appointments, X-rays, payments and analytics",
+  "save": "Save",
+  "saveChanges": "Save changes",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "add": "Add",
+  "close": "Close",
+  "back": "Back",
+  "search": "Search",
+  "choose": "Choose…",
+  "none": "None",
+  "all": "All",
+  "yes": "Yes",
+  "no": "No",
+  "more": "More",
+  "viewAll": "View all",
+  "loading": "Loading…",
+  "noResults": "No results",
+  "saved": "Saved",
+  "deleted": "Deleted",
+  "patient": "Patient",
+  "date": "Date",
+  "amount": "Amount",
+  "notes": "Notes",
+  "actions": "Actions",
+  "total": "Total",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "tomorrow": "Tomorrow",
+  "language": "Language",
+  "lightMode": "Light mode",
+  "darkMode": "Dark mode",
+  "years": "{{count}} yrs",
+  "currency": {
+    "ILS": "Shekel (₪)",
+    "JOD": "Jordanian dinar (JD)",
+    "USD": "US dollar ($)"
+  },
+  "role": {
+    "admin": "Doctor (admin)",
+    "staff": "Assistant / reception"
+  },
+  "gender": {
+    "male": "Male",
+    "female": "Female"
+  },
+  "range": {
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "last3Months": "Last 3 months",
+    "last6Months": "Last 6 months",
+    "thisYear": "This year",
+    "last12Months": "Last 12 months",
+    "allTime": "All time",
+    "custom": "Custom range",
+    "from": "From",
+    "to": "To"
+  },
+  "validation": {
+    "required": "This field is required",
+    "tooLong": "Too long",
+    "date": "Invalid date",
+    "number": "Enter a number",
+    "positive": "Amount must be more than zero",
+    "tooBig": "Number is too large",
+    "choice": "Invalid choice",
+    "phone": "Invalid phone number",
+    "tooth": "Invalid tooth number",
+    "email": "Invalid email address",
+    "passwordMin": "Password must be at least 8 characters"
+  },
+  "errors": {
+    "notFound": "Not found",
+    "badRequest": "Invalid request",
+    "validation": "Check the highlighted fields",
+    "unauthenticated": "Your session ended, please sign in again",
+    "forbidden": "You don't have permission for this",
+    "server": "Something went wrong, please try again",
+    "network": "Can't reach the server. Check your internet connection"
+  },
+  "unauthorized": {
+    "title": "You don't have access to this page",
+    "body": "This page is for the doctor only. Ask the doctor if you need access.",
+    "home": "Back to dashboard"
+  },
+  "table": {
+    "results": "{{count}} results",
+    "columns": "Columns",
+    "allSelected": "All selected",
+    "selected": "{{n}} of {{total}} selected"
+  }
+}

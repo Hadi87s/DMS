@@ -1,6 +1,7 @@
 'use client'
 
 import { Dropdown, Label, Separator } from '@/components/ui'
+import { useTranslation } from 'react-i18next'
 import { ExternalLink, Link, Pin, PinOff } from 'lucide-react'
 import { useFavorites } from '../FavoritesContext'
 
@@ -11,6 +12,7 @@ interface NavItemContextMenuProps {
 }
 
 export default function NavItemContextMenu({ anchorPosition, onClose, item }: NavItemContextMenuProps) {
+  const { t } = useTranslation()
   const { pinItem, unpinItem, isPinned } = useFavorites()
   const pinned = item.path ? isPinned(item.path) : false
   const hasPath = Boolean(item.path)
@@ -59,26 +61,26 @@ export default function NavItemContextMenu({ anchorPosition, onClose, item }: Na
       />
       <Dropdown.Popover placement="bottom start">
         <Dropdown.Menu
-          aria-label="Navigation item actions"
+          aria-label={t('nav.itemActions')}
           onAction={handleAction}
           disabledKeys={hasPath ? [] : ['pinToggle']}
         >
           {hasPath ? (
-            <Dropdown.Item id="openNewTab" textValue="Open in new tab">
+            <Dropdown.Item id="openNewTab" textValue={t('nav.openNewTab')}>
               <ExternalLink size={16} />
-              <Label>Open in new tab</Label>
+              <Label>{t('nav.openNewTab')}</Label>
             </Dropdown.Item>
           ) : null}
           {hasPath ? (
-            <Dropdown.Item id="copyLink" textValue="Copy link">
+            <Dropdown.Item id="copyLink" textValue={t('nav.copyLink')}>
               <Link size={16} />
-              <Label>Copy link</Label>
+              <Label>{t('nav.copyLink')}</Label>
             </Dropdown.Item>
           ) : null}
           {hasPath ? <Separator /> : null}
-          <Dropdown.Item id="pinToggle" textValue={pinned ? 'Unpin' : 'Pin to sidebar'}>
+          <Dropdown.Item id="pinToggle" textValue={pinned ? t('nav.unpin') : t('nav.pin')}>
             {pinned ? <PinOff size={16} /> : <Pin size={16} />}
-            <Label>{pinned ? 'Unpin' : 'Pin to sidebar'}</Label>
+            <Label>{pinned ? t('nav.unpin') : t('nav.pin')}</Label>
           </Dropdown.Item>
         </Dropdown.Menu>
       </Dropdown.Popover>

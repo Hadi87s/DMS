@@ -2,7 +2,8 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Icon } from '@iconify/react'
+import Icon from '@/components/icon/Icon'
+import { useTranslation } from 'react-i18next'
 import { Modal, InputGroup, ListBox, Label, useOverlayState } from '@/components/ui'
 import { SidebarUtils } from '../utils/SidebarUtils'
 import type { SidebarNavItems } from '@/core/layouts/types'
@@ -14,6 +15,7 @@ interface CommandPaletteProps {
 }
 
 export default function CommandPalette({ open, onClose, navItems }: CommandPaletteProps) {
+  const { t } = useTranslation()
   const router = useRouter()
   const [query, setQuery] = useState('')
 
@@ -48,17 +50,17 @@ export default function CommandPalette({ open, onClose, navItems }: CommandPalet
                 </InputGroup.Prefix>
                 <InputGroup.Input
                   autoFocus
-                  placeholder="Search navigation..."
+                  placeholder={t('nav.searchPlaceholder')}
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                 />
               </InputGroup>
 
               {filtered.length === 0 ? (
-                <div className="px-3 py-6 text-center text-sm text-muted">No results found.</div>
+                <div className="px-3 py-6 text-center text-sm text-muted">{t('common.noResults')}</div>
               ) : (
                 <ListBox
-                  aria-label="Navigation"
+                  aria-label={t('nav.navigation')}
                   onAction={key => handleSelect(String(key))}
                   className="max-h-[320px] overflow-y-auto"
                 >

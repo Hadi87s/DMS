@@ -94,14 +94,15 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
       setUser(userData)
 
-      // Redirect to home page
-      router.push(authConfig.homePageURL)
+      // Back to the page that sent the user to /login, else home
+      const returnUrl = new URLSearchParams(window.location.search).get('returnUrl')
+      router.push(returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : authConfig.homePageURL)
     } catch (error) {
       console.error('Login failed:', error)
       const message =
         axios.isAxiosError(error) && error.response?.data?.message
           ? error.response.data.message
-          : 'Login failed. Please try again.'
+          : 'auth.errors.generic'
 
       onError?.(message)
     } finally {
@@ -152,6 +153,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   // ** Logout function
   const logout = async (): Promise<void> => {
+    // Clear the httpOnly refresh cookie on the server (ignore network errors)
+    await axios.post(`${authConfig.baseURL}${authConfig.logoutEndpoint}`).catch(() => undefined)
+
     // Clear all auth data regardless of API call result
     setUser(null)
     localStorage.removeItem(authConfig.storageTokenKeyName)

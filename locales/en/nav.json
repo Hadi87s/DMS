@@ -1,0 +1,31 @@
+{
+  "sections": { "clinic": "Clinic", "money": "Money", "insights": "Insights", "admin": "Admin" },
+  "dashboard": "Today",
+  "appointments": "Appointments",
+  "patients": "Patients",
+  "payments": "Payments (income)",
+  "expenses": "Expenses",
+  "analytics": "Analytics",
+  "settings": "Settings",
+  "account": "My account & password",
+  "logout": "Sign out",
+  "profileMenu": "Account menu",
+  "navigation": "Navigation",
+  "searchHint": "{{key}} to search",
+  "searchPlaceholder": "Go to a page…",
+  "itemActions": "Item actions",
+  "openNewTab": "Open in new tab",
+  "copyLink": "Copy link",
+  "pin": "Pin to sidebar",
+  "unpin": "Unpin",
+  "pinned": "Pinned",
+  "expand": "Expand sidebar",
+  "collapse": "Collapse sidebar",
+  "new": {
+    "label": "New",
+    "patient": "New patient",
+    "appointment": "New appointment",
+    "payment": "Record a payment",
+    "expense": "Record an expense"
+  }
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Drawer, Button, Tooltip, useOverlayState } from '@/components/ui'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -50,6 +51,7 @@ function SidebarContent({ navItems, logo, appName, footer, isRtl }: SidebarProps
 }
 
 export function Sidebar({ navItems, logo, appName, footer }: SidebarProps) {
+  const { t } = useTranslation()
   const { isCollapsed, isMobileOpen, setIsMobileOpen, toggleCollapsed } = useSidebar()
   const isMobile = useIsMobile()
   const { language } = useLanguage()
@@ -110,7 +112,7 @@ export function Sidebar({ navItems, logo, appName, footer }: SidebarProps) {
           </Button>
         </Tooltip.Trigger>
         <Tooltip.Content placement={isRtl ? 'left' : 'right'}>
-          {isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          {isCollapsed ? t('nav.expand') : t('nav.collapse')}
         </Tooltip.Content>
       </Tooltip>
     </motion.div>

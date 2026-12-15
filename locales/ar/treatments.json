@@ -1,0 +1,9 @@
+{
+  "status": { "planned": "مخطط", "in_progress": "قيد العلاج", "done": "منجز" },
+  "toothN": "السن {{n}}",
+  "adult": "دائمة",
+  "child": "لبنية",
+  "patientRight": "يمين المريض",
+  "patientLeft": "يسار المريض",
+  "selectedTeeth": "الأسنان المختارة"
+}

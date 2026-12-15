@@ -20,7 +20,8 @@
  *   ]}
  * />
  */
-import { useMemo, useState, useCallback, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, useCallback, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { Key, Selection, SortDescriptor } from '@heroui/react'
 import { Card, Table, Pagination, SearchField, Button, Dropdown, Label, Checkbox, Spinner } from '@/components/ui'
 import Icon from '@/components/icon/Icon'
@@ -91,24 +92,28 @@ export default function DataTable<T>({
   getRowKey,
   title,
   searchable = true,
-  searchPlaceholder = 'Search…',
+  searchPlaceholder,
   pageSize = 10,
   selectionMode = 'none',
   columnToggle = true,
   isLoading = false,
-  emptyContent = 'No rows to display',
+  emptyContent,
   toolbarEnd,
+  toolbarStart,
   onSelectionChange,
+  onRowAction,
+  defaultSort,
+  hideCount,
   'aria-label': ariaLabel = 'Data table'
 }: DataTableProps<T>) {
+  const { t } = useTranslation()
   const [filterValue, setFilterValue] = useState('')
   const [page, setPage] = useState(1)
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]))
   const [visibleColumns, setVisibleColumns] = useState<Selection>('all')
-  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
-    column: columns[0]?.key ?? '',
-    direction: 'ascending'
-  })
+  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>(
+    defaultSort ?? { column: columns[0]?.key ?? '', direction: 'ascending' }
+  )
 
   const headerColumns = useMemo(() => {
     if (visibleColumns === 'all') return columns
@@ -142,6 +147,14 @@ export default function DataTable<T>({
   }, [filtered, columns, sortDescriptor])
 
   const pages = Math.max(1, Math.ceil(sorted.length / pageSize))
+
+  // Back to page 1 when the rows change (e.g. an outside filter), and never past the last page.
+  useEffect(() => {
+    setPage(1)
+  }, [rows])
+  useEffect(() => {
+    if (page > pages) setPage(pages)
+  }, [page, pages])
   const pageItems = useMemo(() => {
     const start = (page - 1) * pageSize
     return sorted.slice(start, start + pageSize)
@@ -179,12 +192,12 @@ export default function DataTable<T>({
       isLoading ? (
         <div className="flex items-center justify-center gap-2 py-8 text-muted">
           <Spinner size="sm" />
-          <span>Loading…</span>
+          <span>{t('common.loading')}</span>
         </div>
       ) : (
-        <div className="py-8 text-center text-muted">{emptyContent}</div>
+        <div className="py-8 text-center text-muted">{emptyContent ?? t('common.noResults')}</div>
       ),
-    [isLoading, emptyContent]
+    [isLoading, emptyContent, t]
   )
 
   const selectionProps =
@@ -207,33 +220,34 @@ export default function DataTable<T>({
       <Card.Content className="flex flex-col gap-3">
         {/* Toolbar (search + column toggle) — sibling of the table, not inside it. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           {searchable ? (
             <SearchField
-              aria-label="Search"
+              aria-label={t('common.search')}
               className="w-full sm:max-w-xs"
               value={filterValue}
               onChange={handleSearch}
             >
               <SearchField.Group>
                 <SearchField.SearchIcon />
-                <SearchField.Input placeholder={searchPlaceholder} />
+                <SearchField.Input placeholder={searchPlaceholder ?? t('common.search')} />
                 <SearchField.ClearButton />
               </SearchField.Group>
             </SearchField>
-          ) : (
-            <span />
-          )}
+          ) : null}
+          {toolbarStart}
+          </div>
           <div className="flex items-center gap-2">
-            <span className="text-sm text-muted">{sorted.length} results</span>
+            {!hideCount && <span className="text-sm text-muted">{t('common.table.results', { count: sorted.length })}</span>}
             {columnToggle && (
               <Dropdown>
                 <Button variant="secondary" className="gap-2">
-                  Columns
+                  {t('common.table.columns')}
                   <Icon icon="lucide:chevron-down" fontSize={16} />
                 </Button>
                 <Dropdown.Popover>
                   <Dropdown.Menu
-                    aria-label="Toggle columns"
+                    aria-label={t('common.table.columns')}
                     selectionMode="multiple"
                     selectedKeys={visibleColumns}
                     onSelectionChange={setVisibleColumns}
@@ -260,6 +274,11 @@ export default function DataTable<T>({
               aria-label={ariaLabel}
               sortDescriptor={sortDescriptor}
               onSortChange={setSortDescriptor}
+              onRowAction={onRowAction ? key => {
+                const row = rows.find(r => String(getRowKey(r)) === String(key))
+                if (row) onRowAction(row)
+              } : undefined}
+              className={onRowAction ? '[&_tbody_tr]:cursor-pointer' : undefined}
               {...selectionProps}
             >
               <Table.Header>
@@ -322,8 +341,8 @@ export default function DataTable<T>({
           {selectionMode !== 'none' ? (
             <span className="text-sm text-muted">
               {selectedKeys === 'all'
-                ? 'All selected'
-                : `${(selectedKeys as Set<Key>).size} of ${sorted.length} selected`}
+                ? t('common.table.allSelected')
+                : t('common.table.selected', { n: (selectedKeys as Set<Key>).size, total: sorted.length })}
             </span>
           ) : (
             <span />

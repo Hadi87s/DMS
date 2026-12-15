@@ -1,46 +1,40 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useSettings } from './useSettings'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
-import { Locale } from '../configs/i18n'
+import { LANG_COOKIE, normalizeLocale, type Locale } from '../configs/i18n'
+import { useSettings } from './useSettings'
 
-const normalizeLang = (lng: string): Locale => (lng.startsWith('ar') ? 'ar' : 'en')
-
+/** Current language + a switcher that also tells the server (cookie) so SSR matches. */
 const useLanguage = () => {
   const { settings, saveSettings } = useSettings()
   const { i18n } = useTranslation()
-  const [language, setLanguage] = useState<Locale>(normalizeLang(i18n.language) || 'en')
+  const router = useRouter()
+  const [language, setLanguage] = useState<Locale>(normalizeLocale(i18n.language))
 
   useEffect(() => {
-    const handleLanguageChanged = (lng: string) => {
-      setLanguage(normalizeLang(lng))
-    }
-
-    i18n.on('languageChanged', handleLanguageChanged)
-
-    setLanguage(normalizeLang(i18n.language))
-
-    return () => {
-      i18n.off('languageChanged', handleLanguageChanged)
-    }
+    const onChange = (lng: string) => setLanguage(normalizeLocale(lng))
+    i18n.on('languageChanged', onChange)
+    return () => i18n.off('languageChanged', onChange)
   }, [i18n])
 
-  // Keep document direction and lang attribute in sync with the active language
   useEffect(() => {
-    const dir = language === 'ar' ? 'rtl' : 'ltr'
-    document.dir = dir
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     document.documentElement.lang = language
   }, [language])
 
+  /** Switch language everywhere: t() texts, <html dir/lang>, the cookie (so the server matches) and settings. */
   const handleLanguageChange = (lng: Locale) => {
-    const normalized = normalizeLang(lng)
-    setLanguage(normalized)
-    i18n.changeLanguage(normalized)
-    saveSettings({ ...settings, direction: normalized === 'ar' ? 'rtl' : 'ltr', language: normalized })
+    const next = normalizeLocale(lng)
+    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`
+    setLanguage(next)
+    i18n.changeLanguage(next)
+    saveSettings({ ...settings, direction: next === 'ar' ? 'rtl' : 'ltr', language: next })
+    router.refresh() // re-render server parts (sidebar titles, <html dir>) in the new language
   }
 
-  return { language, handleLanguageChange }
+  return { language, isRTL: language === 'ar', handleLanguageChange }
 }
 
 export default useLanguage

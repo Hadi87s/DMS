@@ -1,0 +1,3 @@
+{
+  "status": { "scheduled": "محجوز", "confirmed": "مؤكَّد", "done": "تمّ", "cancelled": "ملغى", "no_show": "لم يحضر" }
+}

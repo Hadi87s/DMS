@@ -32,9 +32,9 @@ interface SettingsProviderProps {
 
 const defaultSettings: Settings = {
   themeColor: 'primary',
-  mode: 'dark',
-  direction: 'ltr',
-  language: 'en',
+  mode: 'light',
+  direction: 'rtl',
+  language: 'ar',
   toastPosition: 'bottom-center'
 }
 

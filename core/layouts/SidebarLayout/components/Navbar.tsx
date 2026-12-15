@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Languages, Menu as MenuIcon } from 'lucide-react'
 import { Button, Dropdown, Tooltip, Label } from '@/components/ui'
 import ThemeToggle from '@/components/common/ThemeToggle'
@@ -18,6 +19,7 @@ interface NavbarProps {
 }
 
 export default function Navbar({ appBarRight }: NavbarProps) {
+  const { t } = useTranslation()
   const { isCollapsed, toggleMobileOpen } = useSidebar()
   const isMobile = useIsMobile()
   const { language, handleLanguageChange } = useLanguage()
@@ -68,15 +70,15 @@ export default function Navbar({ appBarRight }: NavbarProps) {
         <Dropdown>
           <Tooltip>
             <Tooltip.Trigger>
-              <Button isIconOnly variant="tertiary" aria-label="Language" className="text-muted hover:text-foreground">
+              <Button isIconOnly variant="tertiary" aria-label={t('common.language')} className="text-muted hover:text-foreground">
                 <Languages size={18} />
               </Button>
             </Tooltip.Trigger>
-            <Tooltip.Content>Language</Tooltip.Content>
+            <Tooltip.Content>{t('common.language')}</Tooltip.Content>
           </Tooltip>
           <Dropdown.Popover placement="bottom end">
             <Dropdown.Menu
-              aria-label="Language"
+              aria-label={t('common.language')}
               className="min-w-[130px]"
               selectionMode="single"
               selectedKeys={new Set([language])}

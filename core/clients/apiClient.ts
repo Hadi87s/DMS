@@ -9,6 +9,8 @@ interface RefreshResponse {
   token: string
 }
 
+// Requests go to this app's own API routes (app/api/*), so the base URL is just '/api'.
+
 // ** --- Create Axios instance
 const apiClient: AxiosInstance = axios.create({
   baseURL,
@@ -90,8 +92,9 @@ apiClient.interceptors.response.use(
       }
     }
 
-    // ** Forbidden (invalid token) -> logout
-    if (error.response?.status === 403) {
+    // ** Forbidden because the token is invalid -> logout. A role check (code FORBIDDEN) keeps the session.
+    const code = (error.response?.data as { code?: string } | undefined)?.code
+    if (error.response?.status === 403 && code !== 'FORBIDDEN') {
       await logoutUser()
     }
 

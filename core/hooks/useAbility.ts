@@ -27,7 +27,7 @@ export function useAbility(): AppAbility {
   const { user } = useAuth()
 
   const ability = useMemo(() => {
-    const role = (user?.role as UserRole) || 'viewer'
+    const role = user?.role as UserRole // no user → no permissions
     return defineAbilitiesFor(role)
   }, [user?.role])
 

@@ -1,0 +1,31 @@
+{
+  "sections": { "clinic": "العيادة", "money": "المالية", "insights": "التقارير", "admin": "الإدارة" },
+  "dashboard": "لوحة اليوم",
+  "appointments": "المواعيد",
+  "patients": "المرضى",
+  "payments": "الدفعات (الدخل)",
+  "expenses": "المصروفات",
+  "analytics": "التحليلات",
+  "settings": "الإعدادات",
+  "account": "حسابي وكلمة المرور",
+  "logout": "تسجيل الخروج",
+  "profileMenu": "قائمة الحساب",
+  "navigation": "التنقل",
+  "searchHint": "{{key}} للبحث",
+  "searchPlaceholder": "اذهب إلى صفحة…",
+  "itemActions": "خيارات العنصر",
+  "openNewTab": "فتح في تبويب جديد",
+  "copyLink": "نسخ الرابط",
+  "pin": "تثبيت في القائمة",
+  "unpin": "إلغاء التثبيت",
+  "pinned": "المثبّتة",
+  "expand": "توسيع القائمة",
+  "collapse": "طي القائمة",
+  "new": {
+    "label": "جديد",
+    "patient": "مريض جديد",
+    "appointment": "موعد جديد",
+    "payment": "تسجيل دفعة",
+    "expense": "تسجيل مصروف"
+  }
+}

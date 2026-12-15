@@ -1,12 +1,13 @@
 'use client'
 
 import { Avatar, Tooltip, Dropdown, Label, Header } from '@/components/ui'
-import { LogOut, MoreVertical, User } from 'lucide-react'
+import { LogOut, MoreVertical, KeyRound } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/core/context/AuthContext'
 import { useSidebar } from '../SidebarContext'
-import { profileDummyData } from '@/lib/profileDummyData'
+import { initials as toInitials } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 const SIDEBAR_TRANSITION = '0.3s cubic-bezier(0.4,0,0.2,1)'
@@ -16,16 +17,13 @@ export default function ProfileButton() {
   const { isCollapsed } = useSidebar()
   const router = useRouter()
 
-  const name = user?.name ?? profileDummyData.name
-  const email = user?.email ?? profileDummyData.email
-  const initials = name
-    .split(' ')
-    .map((n: string) => n[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
+  const { t } = useTranslation()
+  const name = user?.name ?? ''
+  const email = user?.email ?? ''
+  const roleLabel = user?.role ? t(`common.role.${user.role}`) : ''
+  const initials = toInitials(name)
 
-  const handleProfile = () => router.push('/profile')
+  const handleProfile = () => router.push('/account')
   const handleLogout = async () => { await logout() }
 
   const handleAction = (key: React.Key) => {
@@ -60,8 +58,8 @@ export default function ProfileButton() {
                     exit={{ opacity: 0, transition: { duration: 0.1 } }}
                     style={{ overflow: 'hidden', minWidth: 0, flex: 1 }}
                   >
-                    <p className="text-sm font-semibold truncate text-left">{name}</p>
-                    <p className="text-xs text-muted truncate text-left">{email}</p>
+                    <p className="text-sm font-semibold truncate text-start">{name}</p>
+                    <p className="text-xs text-muted truncate text-start">{roleLabel}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -85,19 +83,19 @@ export default function ProfileButton() {
         </Tooltip>
 
         <Dropdown.Popover placement="top end">
-          <Dropdown.Menu aria-label="Profile menu" className="min-w-[210px]" onAction={handleAction}>
+          <Dropdown.Menu aria-label={t('nav.profileMenu')} className="min-w-[210px]" onAction={handleAction}>
             <Dropdown.Section>
               <Header className="px-2 pt-1 pb-2">
                 <p className="text-sm font-semibold truncate">{name}</p>
                 <p className="text-xs text-muted truncate">{email}</p>
               </Header>
               <Dropdown.Item id="profile" className="py-2 gap-2">
-                <User size={16} />
-                <Label className="text-sm">View Profile</Label>
+                <KeyRound size={16} />
+                <Label className="text-sm">{t('nav.account')}</Label>
               </Dropdown.Item>
               <Dropdown.Item id="logout" variant="danger" className="py-2 gap-2">
                 <LogOut size={16} />
-                <Label className="text-sm">Logout</Label>
+                <Label className="text-sm">{t('nav.logout')}</Label>
               </Dropdown.Item>
             </Dropdown.Section>
           </Dropdown.Menu>

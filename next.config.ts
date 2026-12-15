@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
-import { baseURL } from './core/configs/clientConfig'
 
+// Frontend and API are one Next.js app: API routes live in app/api, so no rewrite to an
+// external backend is needed (the template's /api proxy was removed).
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   // Pin Turbopack's workspace root to this project so PostCSS/Tailwind v4 plugins
@@ -8,17 +9,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname
   },
-  images: {
-    domains: ['images.unsplash.com', 'source.unsplash.com']
-  },
-  async rewrites() {
-    return [
-      {
-        source: `${baseURL}/:api_path*`,
-        destination: `${process.env.NEXT_PUBLIC_URL}/:api_path*`
-      }
-    ]
-  }
+  poweredByHeader: false,
+  serverExternalPackages: ['postgres']
 }
 
 export default nextConfig

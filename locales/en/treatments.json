@@ -1,0 +1,9 @@
+{
+  "status": { "planned": "Planned", "in_progress": "In progress", "done": "Done" },
+  "toothN": "Tooth {{n}}",
+  "adult": "Adult",
+  "child": "Child",
+  "patientRight": "Patient's right",
+  "patientLeft": "Patient's left",
+  "selectedTeeth": "Selected teeth"
+}

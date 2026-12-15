@@ -15,7 +15,7 @@ const ACCESS_TOKEN_COOKIE = 'accessToken'
  * Routes that middleware should skip entirely
  * These are static assets and API routes handled elsewhere
  */
-const SKIP_ROUTES = ['/_next', '/api', '/favicon.ico', '/locales', '/images']
+const SKIP_ROUTES = ['/_next', '/api', '/favicon.ico', '/images']
 
 // Any request for a file with an extension (.svg, .png, .json, .js, .woff2, …) is a
 // static asset — never auth-gate it, so images/fonts/icons always load.
@@ -24,7 +24,7 @@ const STATIC_FILE_REGEX = /\.[\w]+$/
 /**
  * Valid user roles for type checking
  */
-const VALID_ROLES: UserRole[] = ['admin', 'manager', 'agent', 'viewer']
+const VALID_ROLES: UserRole[] = ['admin', 'staff']
 
 /**
  * JWT payload structure expected from the auth system
@@ -63,8 +63,8 @@ function getUserRoleFromToken(token: string): UserRole | null {
       return role
     }
 
-    // Default to viewer if no valid role found
-    return 'viewer'
+    // Unknown role: treat as signed out
+    return null
   } catch {
     // Invalid JWT format
     return null

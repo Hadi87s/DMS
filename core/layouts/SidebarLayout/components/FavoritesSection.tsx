@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { Button, Separator } from '@/components/ui'
@@ -11,6 +12,7 @@ import { NavIconWrapper, NavItemRow } from '../ui/SidebarStyledComponents'
 import SidebarAnimatedLabel from './SidebarAnimatedLabel'
 
 export default function FavoritesSection() {
+  const { t } = useTranslation()
   const router = useRouter()
   const { pinnedItems, unpinItem } = useFavorites()
   const { isCollapsed } = useSidebar()
@@ -22,7 +24,7 @@ export default function FavoritesSection() {
       <div className="px-3 pt-3 pb-1">
         {!isCollapsed && (
           <span className="text-xs uppercase font-semibold tracking-[0.08em] text-muted">
-            Pinned
+            {t('nav.pinned')}
           </span>
         )}
       </div>

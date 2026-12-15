@@ -1,16 +1,17 @@
 import type { MongoAbility } from '@casl/ability'
 
 /**
- * Subject types for authorization
- * These represent resource areas in the application
+ * Subject types for authorization — the areas of the clinic app.
  */
 export type Subjects =
-  | 'Home'
   | 'Dashboard'
-  | 'Users'
+  | 'Patients'
+  | 'Appointments'
+  | 'Payments'
+  | 'Finance' // income totals, expenses, money analytics
+  | 'Analytics'
   | 'Settings'
-  | 'Reports'
-  | 'Tickets'
+  | 'Users'
   | 'all'
 
 /**
@@ -23,28 +24,20 @@ export type Subjects =
  */
 export type Actions = 'read' | 'create' | 'update' | 'delete' | 'manage'
 
-/**
- * CASL Ability type for the application
- */
 export type AppAbility = MongoAbility<[Actions, Subjects]>
 
 /**
  * Supported user roles
+ * - admin: the dentist / owner — everything
+ * - staff: assistant / reception — patients, appointments, X-rays, recording payments
  */
-export type UserRole = 'admin' | 'manager' | 'agent' | 'viewer'
+export type UserRole = 'admin' | 'staff'
 
-/**
- * Minimal user type for authorization checks
- */
 export interface AuthUser {
   id: string
   role: UserRole
 }
 
-/**
- * Route permission mapping entry
- * Maps a route pattern to required CASL permission
- */
 export interface RoutePermission {
   /** Route pattern (exact, [param], or wildcard /*) */
   pattern: string
@@ -56,12 +49,7 @@ export interface RoutePermission {
   description?: string
 }
 
-/**
- * Result of matching a route against patterns
- */
 export interface MatchedRoute {
-  /** The matched permission entry */
   permission: RoutePermission
-  /** Extracted dynamic parameters */
   params: Record<string, string>
 }

@@ -11,45 +11,60 @@
  */
 
 /* ── 1. COLORS ─────────────────────────────────────────────────────────────────
- * Brand accent + focus/link. Change --accent (light AND .dark) to reskin. */
+ * Launchfolio-style palette: warm paper canvas, deep teal brand, amber highlight.
+ * Change --accent (light AND .dark) to reskin. */
 :root,
 [data-theme='light'] {
-  --accent: oklch(0.697 0.129 175.7); /* Aurora Green #0FB79A */
-  --accent-foreground: oklch(0.985 0 0);
+  --accent: #0f6b5c; /* Deep teal */
+  --accent-foreground: #ffffff;
   --focus: var(--accent);
   --link: var(--accent);
 
-  /* Graphite Light — neutral system (Canvas/Surface/Subtle-fill/Border/Text/Muted). */
-  --background: oklch(0.985 0.001 286.4); /* Canvas #FAFAFB */
-  --surface: oklch(1.0 0.0 89.9); /* Surface #FFFFFF */
+  --brand-amber: #c2803a; /* Secondary highlight (badges, logo corner) */
+  --brand-amber-soft: #f6ead9;
+
+  --background: #f7f6f2; /* Paper canvas */
+  --surface: #ffffff;
   --overlay: var(--surface);
-  --surface-secondary: oklch(0.963 0.003 247.9); /* Subtle fill #F1F3F5 */
-  --border: oklch(0.931 0.006 264.5); /* Border #E6E8EC */
-  --foreground: oklch(0.2 0.01 268.2); /* Text #14161B */
-  --muted: oklch(0.562 0.016 268.4); /* Muted text #71757F */
+  --surface-secondary: #f1efe9; /* Subtle warm fill */
+  --border: #e6e2d8;
+  --separator: #e6e2d8;
+  --foreground: #1d1b16; /* Ink */
+  --muted: #6e695e;
+  --field-background: #ffffff;
+  --field-border: #d3cfc3; /* warm hairline around inputs, like Launchfolio */
+  --field-border-hover: #b9b4a6;
+  --field-border-focus: var(--accent);
+  --field-border-width: 1px;
+  --field-shadow: 0 0 0 0 transparent inset;
+  --surface-shadow: 0 1px 2px rgb(29 27 22 / 0.04);
 }
 
 .dark,
 [data-theme='dark'] {
-  --accent: oklch(0.697 0.129 175.7); /* Aurora Green #0FB79A */
-  --accent-foreground: oklch(0.985 0 0);
+  --accent: #2f9d86;
+  --accent-foreground: #ffffff;
   --focus: var(--accent);
-  --link: var(--accent);
+  --link: #5cc2aa;
 
-  /* Graphite Dark — neutral system (Void/Surface/Elevated/Border/Text/Muted). */
-  --background: oklch(0.158 0.007 258.4); /* Void #0B0D10 */
-  --surface: oklch(0.2 0.01 268.2); /* Surface #14161B */
+  --brand-amber: #d99a55;
+  --brand-amber-soft: #3a2c1c;
+
+  --background: #14130f;
+  --surface: #1c1b17;
   --overlay: var(--surface);
-  --surface-secondary: oklch(0.244 0.014 267.0); /* Elevated #1D2027 */
-  --border: oklch(0.309 0.019 268.1); /* Border #2C303A */
-  --foreground: oklch(0.97 0.003 264.5); /* Text #F4F5F7 */
-  --muted: oklch(0.653 0.019 267.7); /* Muted text #8B909C */
-
-  /* Lift input fields above the surface so they pop. HeroUI ships --field-background
-     identical to --surface (both 21%) in dark mode, so inputs vanish into cards; in
-     light mode a drop-shadow separates them, but dark mode has none. --field-hover /
-     --field-focus derive from this, so they follow automatically. */
-  --field-background: oklch(0.27 0.006 285.89); /* was 21%, = surface; now ~27% */
+  --surface-secondary: #26241f;
+  --border: #34312a;
+  --separator: #34312a;
+  --foreground: #f2f0ea;
+  --muted: #a09b8e;
+  --field-background: #26241f;
+  --field-border: #3d3a32;
+  --field-border-hover: #4d4940;
+  --field-border-focus: var(--accent);
+  --field-border-width: 1px;
+  --field-shadow: 0 0 0 0 transparent inset;
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
 }
 
 /* ── 2. RADIUS ─────────────────────────────────────────────────────────────────
@@ -65,7 +80,7 @@
 [data-theme='light'],
 .dark,
 [data-theme='dark'] {
-  --app-radius: 0.5625rem; /* 9px — matches the input field */
+  --app-radius: 0.75rem; /* 12px — Launchfolio's buttons and inputs */
 
   --radius: 0.375rem; /* base scale for small controls (checkbox, scrollbar) only */
   --field-radius: var(--app-radius); /* inputs, textfields, search */
@@ -93,6 +108,9 @@
   --color-sidebar-foreground: var(--surface-foreground);
   --color-sidebar-border: var(--border);
   --color-sidebar-accent: var(--surface-secondary);
+  --color-amber: var(--brand-amber);
+  --color-amber-soft: var(--brand-amber-soft);
+  --font-display: var(--font-fraunces), var(--font-arabic), Georgia, serif;
 }
 
 /* ── 3. SPACING & COMPONENT TWEAKS ─────────────────────────────────────────────
@@ -205,6 +223,12 @@ body {
   min-height: 100%;
 }
 
+/* Latin glyphs use Fraunces/Geist; Arabic glyphs fall through to IBM Plex Sans Arabic. */
+:root {
+  --font-heading: var(--font-fraunces), var(--font-arabic), Georgia, serif;
+  --font-body: var(--font-geist), var(--font-arabic), system-ui, sans-serif;
+}
+
 body {
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -214,8 +238,38 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+/* Never letter-space Arabic: it breaks the joined script. */
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3,
+html[lang='ar'] h4,
+html[lang='ar'] h5,
+html[lang='ar'] h6,
+html[lang='ar'] .tracking-tight,
+html[lang='ar'] .tracking-wide,
+html[lang='ar'] .tracking-wider,
+html[lang='ar'] .uppercase {
+  letter-spacing: 0 !important;
+}
+
+/* Numbers line up in tables and money cells. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards: hairline border, soft shadow (from --surface-shadow). */
+.card {
+  border: 1px solid var(--border);
+}
+
+/* Soft dotted backdrop used on the login page and empty states. */
+.paper-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 /* Hide-scrollbar utility used by the sidebar nav. */

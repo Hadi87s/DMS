@@ -1,79 +1,37 @@
+import type { TFunction } from 'i18next'
 import type { SidebarNavItems } from '@/core/layouts/types'
 
-const navigation = (): SidebarNavItems => [
+// Sidebar navigation. Built on the server with the request's language (app/(app)/layout.tsx), and
+// filtered per role by CASL (action/subject) — keep in step with lib/abilities/routeMap.ts.
+const navigation = (t: TFunction): SidebarNavItems => [
   {
-    sectionTitle: 'Administration',
-    icon: 'lucide:user-plus',
-    tooltip: 'Invite a new user',
-    subject: 'Home',
-    action: 'read',
+    sectionTitle: t('nav.sections.clinic'),
     items: [
-      {
-        title: 'Dashboard',
-        path: '/home',
-        icon: 'lucide:layout-dashboard',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Data Table',
-        path: '/data-table',
-        icon: 'lucide:table',
-        subject: 'Home',
-        action: 'read'
-      }
+      { title: t('nav.dashboard'), path: '/dashboard', icon: 'lucide:layout-dashboard', action: 'read', subject: 'Dashboard' },
+      { title: t('nav.appointments'), path: '/appointments', icon: 'lucide:calendar-days', action: 'read', subject: 'Appointments' },
+      { title: t('nav.patients'), path: '/patients', icon: 'lucide:users-round', action: 'read', subject: 'Patients' }
     ]
   },
   {
-    sectionTitle: 'Components',
-    icon: 'lucide:component',
-    tooltip: 'HeroUI v3 component showcase',
-    subject: 'Home',
+    sectionTitle: t('nav.sections.money'),
     action: 'read',
+    subject: 'Payments',
     items: [
-      {
-        title: 'Buttons',
-        path: '/components/buttons',
-        icon: 'lucide:mouse-pointer-click',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Inputs',
-        path: '/components/inputs',
-        icon: 'lucide:text-cursor-input',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Data Display',
-        path: '/components/data-display',
-        icon: 'lucide:layout-grid',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Feedback',
-        path: '/components/feedback',
-        icon: 'lucide:bell-ring',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Navigation',
-        path: '/components/navigation',
-        icon: 'lucide:compass',
-        subject: 'Home',
-        action: 'read'
-      },
-      {
-        title: 'Timeline',
-        path: '/components/timeline',
-        icon: 'lucide:git-commit-horizontal',
-        subject: 'Home',
-        action: 'read'
-      }
+      { title: t('nav.payments'), path: '/payments', icon: 'lucide:banknote-arrow-down', action: 'read', subject: 'Payments' },
+      { title: t('nav.expenses'), path: '/expenses', icon: 'lucide:receipt-text', action: 'read', subject: 'Finance' }
     ]
+  },
+  {
+    sectionTitle: t('nav.sections.insights'),
+    action: 'read',
+    subject: 'Analytics',
+    items: [{ title: t('nav.analytics'), path: '/analytics', icon: 'lucide:chart-no-axes-combined', action: 'read', subject: 'Analytics' }]
+  },
+  {
+    sectionTitle: t('nav.sections.admin'),
+    action: 'manage',
+    subject: 'Settings',
+    items: [{ title: t('nav.settings'), path: '/settings', icon: 'lucide:settings', action: 'manage', subject: 'Settings' }]
   }
 ]
 
