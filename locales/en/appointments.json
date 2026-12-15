@@ -1,3 +1,90 @@
 {
-  "status": { "scheduled": "Booked", "confirmed": "Confirmed", "done": "Done", "cancelled": "Cancelled", "no_show": "No-show" }
+  "status": {
+    "scheduled": "Booked",
+    "confirmed": "Confirmed",
+    "done": "Done",
+    "cancelled": "Cancelled",
+    "no_show": "No-show"
+  },
+  "title": "Appointments",
+  "book": "Book appointment",
+  "newTitle": "Book an appointment",
+  "editTitle": "Edit appointment",
+  "newPatientLink": "New patient? Add them first",
+  "fields": {
+    "time": "Time",
+    "duration": "Duration",
+    "reason": "Reason for visit",
+    "status": "Status"
+  },
+  "minutes_zero": "{{count}} min",
+  "minutes_one": "{{count}} min",
+  "minutes_two": "{{count}} min",
+  "minutes_few": "{{count}} min",
+  "minutes_many": "{{count}} min",
+  "minutes_other": "{{count}} min",
+  "reasons": {
+    "checkup": "Check-up",
+    "cleaning": "Cleaning",
+    "filling": "Filling",
+    "root_canal": "Root canal",
+    "extraction": "Extraction",
+    "follow_up": "Follow-up",
+    "consultation": "Consultation"
+  },
+  "reasonPlaceholder": "e.g. toothache",
+  "noReason": "General visit",
+  "overlap": "Overlaps with {{name}} at {{time}}",
+  "overlapHint": "You can still save it.",
+  "created": "Appointment booked",
+  "updated": "Changes saved",
+  "deleted": "Appointment deleted",
+  "statusChanged": "Status: {{status}}",
+  "deleteTitle": "Delete this appointment?",
+  "deleteBody": "The appointment for {{name}} will be removed for good.",
+  "changeStatus": "Change status",
+  "actions": {
+    "scheduled": "Back to booked",
+    "confirmed": "Confirm",
+    "done": "Mark done",
+    "no_show": "No-show",
+    "cancelled": "Cancel"
+  },
+  "views": {
+    "day": "Day",
+    "week": "Week"
+  },
+  "prev": "Previous",
+  "next": "Next",
+  "pickDate": "Pick a date",
+  "upNext": "Up next",
+  "count_zero": "No appointments",
+  "count_one": "1 appointment",
+  "count_two": "{{count}} appointments",
+  "count_few": "{{count}} appointments",
+  "count_many": "{{count}} appointments",
+  "count_other": "{{count}} appointments",
+  "dayOff": "Day off",
+  "emptyDay": "No appointments on this day",
+  "emptyDayBody": "Pick an empty time on the schedule or press “Book appointment”.",
+  "details": {
+    "call": "Call",
+    "remind": "WhatsApp reminder",
+    "noPhone": "No phone number for this patient",
+    "openFile": "Patient file"
+  },
+  "reminder": "Hello {{name}}, this is a reminder of your appointment at {{clinic}} on {{date}} at {{time}}. Please reply to confirm, or let us know if you need to change it.",
+  "tab": {
+    "hint": "This patient's upcoming and past appointments",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "noUpcoming": "Nothing booked. Use the button above to book one.",
+    "noPast": "No past appointments",
+    "empty": "No appointments yet",
+    "emptyBody": "Book this patient's first appointment."
+  },
+  "errors": {
+    "patient": "Patient not found",
+    "time": "Invalid time"
+  }
 }

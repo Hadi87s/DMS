@@ -1,3 +1,90 @@
 {
-  "status": { "scheduled": "محجوز", "confirmed": "مؤكَّد", "done": "تمّ", "cancelled": "ملغى", "no_show": "لم يحضر" }
+  "status": {
+    "scheduled": "محجوز",
+    "confirmed": "مؤكَّد",
+    "done": "تمّ",
+    "cancelled": "ملغى",
+    "no_show": "لم يحضر"
+  },
+  "title": "المواعيد",
+  "book": "حجز موعد",
+  "newTitle": "حجز موعد جديد",
+  "editTitle": "تعديل الموعد",
+  "newPatientLink": "مريض جديد؟ أضِفه أولاً",
+  "fields": {
+    "time": "الساعة",
+    "duration": "المدة",
+    "reason": "سبب الزيارة",
+    "status": "الحالة"
+  },
+  "minutes_zero": "{{count}} دقيقة",
+  "minutes_one": "دقيقة واحدة",
+  "minutes_two": "دقيقتان",
+  "minutes_few": "{{count}} دقائق",
+  "minutes_many": "{{count}} دقيقة",
+  "minutes_other": "{{count}} دقيقة",
+  "reasons": {
+    "checkup": "فحص دوري",
+    "cleaning": "تنظيف",
+    "filling": "حشوة",
+    "root_canal": "علاج عصب",
+    "extraction": "خلع",
+    "follow_up": "متابعة",
+    "consultation": "استشارة"
+  },
+  "reasonPlaceholder": "مثلاً: ألم في ضرس",
+  "noReason": "زيارة عامة",
+  "overlap": "يتداخل مع موعد {{name}} الساعة {{time}}",
+  "overlapHint": "يمكنك الحفظ رغم ذلك.",
+  "created": "تم حجز الموعد",
+  "updated": "تم حفظ التعديلات",
+  "deleted": "تم حذف الموعد",
+  "statusChanged": "الحالة الآن: {{status}}",
+  "deleteTitle": "حذف هذا الموعد؟",
+  "deleteBody": "سيُحذف موعد {{name}} نهائياً.",
+  "changeStatus": "تغيير الحالة",
+  "actions": {
+    "scheduled": "إعادة إلى محجوز",
+    "confirmed": "تأكيد",
+    "done": "تمّت الزيارة",
+    "no_show": "لم يحضر",
+    "cancelled": "إلغاء الموعد"
+  },
+  "views": {
+    "day": "يوم",
+    "week": "أسبوع"
+  },
+  "prev": "السابق",
+  "next": "التالي",
+  "pickDate": "اختر التاريخ",
+  "upNext": "التالي",
+  "count_zero": "لا مواعيد",
+  "count_one": "موعد واحد",
+  "count_two": "موعدان",
+  "count_few": "{{count}} مواعيد",
+  "count_many": "{{count}} موعداً",
+  "count_other": "{{count}} موعد",
+  "dayOff": "عطلة",
+  "emptyDay": "لا مواعيد في هذا اليوم",
+  "emptyDayBody": "اختر وقتاً فارغاً في الجدول أو اضغط «حجز موعد».",
+  "details": {
+    "call": "اتصال",
+    "remind": "تذكير واتساب",
+    "noPhone": "لا يوجد رقم هاتف لهذا المريض",
+    "openFile": "ملف المريض"
+  },
+  "reminder": "مرحباً {{name}}، نذكّرك بموعدك في {{clinic}} يوم {{date}} الساعة {{time}}. نرجو الرد للتأكيد، أو أخبرنا إن أردت تغيير الموعد.",
+  "tab": {
+    "hint": "مواعيد المريض القادمة والسابقة",
+    "upcoming": "القادمة",
+    "past": "السابقة",
+    "noUpcoming": "لا مواعيد قادمة. احجز له موعداً من الزر أعلاه.",
+    "noPast": "لا مواعيد سابقة",
+    "empty": "لا مواعيد بعد",
+    "emptyBody": "احجز أول موعد لهذا المريض."
+  },
+  "errors": {
+    "patient": "المريض غير موجود",
+    "time": "وقت غير صالح"
+  }
 }

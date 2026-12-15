@@ -1,1 +1,64 @@
-{}
+{
+  "greeting": {
+    "morning": "Good morning, {{name}}",
+    "afternoon": "Good afternoon, {{name}}",
+    "evening": "Good evening, {{name}}",
+    "morningPlain": "Good morning",
+    "afternoonPlain": "Good afternoon",
+    "eveningPlain": "Good evening"
+  },
+  "summary": "Today's appointments: {{count}} · {{remaining}} still to come",
+  "summaryNone": "No appointments today yet.",
+  "summaryDone": "Today's appointments: {{count}} · all finished",
+  "quickActions": "Shortcuts",
+  "agenda": {
+    "title": "Today's appointments",
+    "progress": "{{done}} of {{total}} done",
+    "openCalendar": "Calendar"
+  },
+  "kpi": {
+    "today": "Today",
+    "week": "This week",
+    "patients": "All patients",
+    "newThisMonth": "New this month",
+    "receivedToday": "Received today",
+    "receivedMonth": "Received this month",
+    "expensesMonth": "Expenses",
+    "netMonth": "Net this month",
+    "netHint": "Received minus expenses",
+    "outstanding": "Owed by patients",
+    "owingHint_zero": "Nobody owes",
+    "owingHint_one": "By 1 patient",
+    "owingHint_two": "By {{count}} patients",
+    "owingHint_few": "By {{count}} patients",
+    "owingHint_many": "By {{count}} patients",
+    "owingHint_other": "By {{count}} patients"
+  },
+  "money": {
+    "title": "This month's money"
+  },
+  "recentPayments": {
+    "title": "Recent payments",
+    "empty": "No payments yet"
+  },
+  "owing": {
+    "title": "Patients who owe",
+    "hint": "Highest of {{count}}",
+    "empty": "Nobody owes anything"
+  },
+  "recall": {
+    "title": "Due for a check-up",
+    "hint": "Last visit over 6 months ago, nothing booked",
+    "lastVisit": "Last visit: {{date}}",
+    "send": "Send a WhatsApp reminder to {{name}}",
+    "more": "and {{count}} more",
+    "empty": "Everyone has been in recently",
+    "message": "Hello {{name}}, it has been over six months since your last visit to {{clinic}}. We recommend a check-up to keep your teeth healthy. Shall we book you an appointment?"
+  },
+  "method": {
+    "cash": "Cash",
+    "card": "Card",
+    "transfer": "Bank transfer",
+    "cheque": "Cheque"
+  }
+}

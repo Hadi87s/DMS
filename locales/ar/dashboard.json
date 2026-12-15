@@ -1,1 +1,64 @@
-{}
+{
+  "greeting": {
+    "morning": "صباح الخير، {{name}}",
+    "afternoon": "مساء الخير، {{name}}",
+    "evening": "مساء الخير، {{name}}",
+    "morningPlain": "صباح الخير",
+    "afternoonPlain": "مساء الخير",
+    "eveningPlain": "مساء الخير"
+  },
+  "summary": "مواعيد اليوم: {{count}} · بقي منها {{remaining}}",
+  "summaryNone": "لا مواعيد اليوم حتى الآن.",
+  "summaryDone": "مواعيد اليوم: {{count}} · انتهت كلها",
+  "quickActions": "اختصارات",
+  "agenda": {
+    "title": "مواعيد اليوم",
+    "progress": "أُنجز {{done}} من {{total}}",
+    "openCalendar": "التقويم"
+  },
+  "kpi": {
+    "today": "مواعيد اليوم",
+    "week": "هذا الأسبوع",
+    "patients": "كل المرضى",
+    "newThisMonth": "جدد هذا الشهر",
+    "receivedToday": "المقبوض اليوم",
+    "receivedMonth": "المقبوض هذا الشهر",
+    "expensesMonth": "المصروفات",
+    "netMonth": "صافي الشهر",
+    "netHint": "المقبوض ناقص المصروفات",
+    "outstanding": "ديون على المرضى",
+    "owingHint_zero": "لا ديون",
+    "owingHint_one": "على مريض واحد",
+    "owingHint_two": "على مريضين",
+    "owingHint_few": "على {{count}} مرضى",
+    "owingHint_many": "على {{count}} مريضاً",
+    "owingHint_other": "على {{count}} مريض"
+  },
+  "money": {
+    "title": "مالية هذا الشهر"
+  },
+  "recentPayments": {
+    "title": "آخر الدفعات",
+    "empty": "لا دفعات بعد"
+  },
+  "owing": {
+    "title": "أكثر المرضى ديناً",
+    "hint": "الأعلى من بين {{count}}",
+    "empty": "لا ديون، كل الحسابات مسدّدة"
+  },
+  "recall": {
+    "title": "مستحقّون للفحص الدوري",
+    "hint": "آخر زيارة قبل أكثر من 6 أشهر ولا موعد محجوز",
+    "lastVisit": "آخر زيارة: {{date}}",
+    "send": "إرسال تذكير واتساب إلى {{name}}",
+    "more": "و{{count}} غيرهم",
+    "empty": "الجميع زارونا مؤخراً",
+    "message": "مرحباً {{name}}، مضى أكثر من ستة أشهر على آخر زيارة لك في {{clinic}}. ننصح بفحص دوري للاطمئنان على صحة أسنانك. هل نحجز لك موعداً؟"
+  },
+  "method": {
+    "cash": "نقداً",
+    "card": "بطاقة",
+    "transfer": "تحويل بنكي",
+    "cheque": "شيك"
+  }
+}
