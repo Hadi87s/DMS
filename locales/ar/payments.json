@@ -1,1 +1,96 @@
-{}
+{
+  "title": "الدفعات (الدخل)",
+  "subtitle": "كل شيكل دخل إلى العيادة",
+  "record": "تسجيل دفعة",
+  "save": "تسجيل الدفعة",
+  "newTitle": "تسجيل دفعة",
+  "editTitle": "تعديل الدفعة",
+  "created": "تم تسجيل الدفعة",
+  "updated": "تم حفظ الدفعة",
+  "deleted": "تم حذف الدفعة",
+  "deleteTitle": "حذف هذه الدفعة؟",
+  "deleteBody": "سيعود المبلغ إلى ما على المريض ويُحذف من مجموع الدخل.",
+  "prefilledHint": "المبلغ المتبقي على المريض. عدّله إذا دفع جزءاً منه.",
+  "searchPlaceholder": "ابحث باسم المريض أو الملاحظة",
+  "allMethods": "كل طرق الدفع",
+  "range": "الفترة",
+  "emptyRange": "لا توجد دفعات في هذه الفترة",
+  "method": {
+    "cash": "نقداً",
+    "card": "بطاقة",
+    "transfer": "حوالة بنكية",
+    "cheque": "شيك"
+  },
+  "fields": {
+    "method": "طريقة الدفع",
+    "note": "ملاحظة",
+    "notePlaceholder": "مثلاً: الدفعة الأولى من التاج"
+  },
+  "balance": {
+    "charged": "العلاجات المحسوبة",
+    "paid": "المدفوع",
+    "owes": "المتبقي عليه",
+    "credit": "رصيد له",
+    "settled": "الحساب مسدّد",
+    "plannedNote": "خطة علاج لم تُحسب بعد:"
+  },
+  "list": {
+    "title": "الدفعات المستلمة",
+    "count_zero": "لا دفعات",
+    "count_one": "دفعة واحدة",
+    "count_two": "دفعتان",
+    "count_few": "{{count}} دفعات",
+    "count_many": "{{count}} دفعة",
+    "count_other": "{{count}} دفعة",
+    "empty": "لا توجد دفعات بعد",
+    "emptyBody": "عندما يدفع المريض سجّل الدفعة هنا ليبقى الحساب صحيحاً."
+  },
+  "statement": {
+    "button": "كشف حساب",
+    "title": "كشف حساب",
+    "print": "طباعة",
+    "empty": "لا توجد علاجات محسوبة أو دفعات بعد",
+    "description": "البيان",
+    "charge": "مستحق",
+    "payment": "مدفوع",
+    "paymentLine": "دفعة مستلمة",
+    "running": "الرصيد",
+    "totalCharges": "مجموع المستحق",
+    "totalPayments": "مجموع المدفوع",
+    "balanceDue": "المتبقي",
+    "plannedNote": "خطة العلاج غير مشمولة (لم تُحسب بعد):"
+  },
+  "receipt": {
+    "print": "طباعة إيصال",
+    "title": "إيصال استلام",
+    "number": "رقم الإيصال",
+    "receivedFrom": "استلمنا من",
+    "amount": "المبلغ المستلم",
+    "remaining": "المتبقي على المريض",
+    "signature": "التوقيع والختم"
+  },
+  "print": {
+    "fileNo": "رقم الملف",
+    "date": "التاريخ",
+    "thanks": "شكراً لكم، مع تمنياتنا بدوام الصحة."
+  },
+  "kpi": {
+    "total": "مجموع المستلم",
+    "count": "عدد الدفعات",
+    "average": "متوسط الدفعة",
+    "byMethod": "حسب طريقة الدفع"
+  },
+  "outstanding": {
+    "title": "مبالغ ما زالت على المرضى",
+    "subtitle": "كل المرضى حتى اليوم",
+    "patients_zero": "لا أحد",
+    "patients_one": "مريض واحد",
+    "patients_two": "مريضان",
+    "patients_few": "{{count}} مرضى",
+    "patients_many": "{{count}} مريضاً",
+    "patients_other": "{{count}} مريض",
+    "none": "لا يوجد مريض عليه مبلغ",
+    "lastVisit": "آخر زيارة {{date}}",
+    "more": "و{{count}} غيرهم في قائمة المرضى"
+  }
+}

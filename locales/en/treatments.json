@@ -1,9 +1,76 @@
 {
-  "status": { "planned": "Planned", "in_progress": "In progress", "done": "Done" },
+  "status": {
+    "planned": "Planned",
+    "in_progress": "In progress",
+    "done": "Done"
+  },
   "toothN": "Tooth {{n}}",
   "adult": "Adult",
   "child": "Child",
   "patientRight": "Patient's right",
   "patientLeft": "Patient's left",
-  "selectedTeeth": "Selected teeth"
+  "selectedTeeth": "Selected teeth",
+  "title": "Treatments",
+  "add": "Add treatment",
+  "newTitle": "New treatment",
+  "editTitle": "Edit treatment",
+  "created": "Treatment added",
+  "updated": "Treatment saved",
+  "deleted": "Treatment deleted",
+  "deleteTitle": "Delete this treatment?",
+  "deleteBody": "\"{{name}}\" will be removed from the file and from what the patient owes.",
+  "markDone": "Done",
+  "markedDone": "Marked as done",
+  "started": "Treatment started",
+  "chartTitle": "Teeth chart",
+  "chartHint": "Tap a tooth to see only its treatments.",
+  "filteredByTooth": "Showing treatments on tooth {{n}}",
+  "clearFilter": "Show all",
+  "history": "Treatment history",
+  "noHistory": "Nothing done yet. The plan is above.",
+  "noneForTooth": "No treatments on tooth {{n}} yet",
+  "visitTotal": "Visit total",
+  "teethShort": "tooth",
+  "noTeeth": "General (no specific tooth)",
+  "empty": "No treatments yet",
+  "emptyBody": "Record what was done in today's visit, or plan the next treatments.",
+  "totals": {
+    "billed": "Billed treatments",
+    "planned": "Treatment plan",
+    "count_one": "{{count}} treatment",
+    "count_other": "{{count}} treatments",
+    "inProgress_one": "{{count}} still in progress",
+    "inProgress_other": "{{count}} still in progress"
+  },
+  "plan": {
+    "title": "Treatment plan",
+    "subtitle": "Not billed yet. An estimate to share with the patient.",
+    "total": "Plan total",
+    "add": "Plan a treatment",
+    "start": "Start",
+    "addedOn": "planned {{date}}"
+  },
+  "fields": {
+    "procedure": "Treatment",
+    "procedurePlaceholder": "Search the price list or type a name",
+    "procedureHint": "Pick from the price list to fill the price, or type any name.",
+    "customName": "\"{{name}}\" will be saved as typed",
+    "teeth": "Teeth",
+    "price": "Price",
+    "status": "Status",
+    "plannedHint": "Planned treatments are not added to what the patient owes until they start.",
+    "notesPlaceholder": "Material, shade, next step…"
+  },
+  "category": {
+    "diagnostic": "Diagnosis",
+    "preventive": "Prevention and cleaning",
+    "restorative": "Fillings",
+    "endodontic": "Root canal",
+    "surgery": "Surgery and extraction",
+    "prosthetic": "Crowns and dentures",
+    "orthodontic": "Orthodontics",
+    "cosmetic": "Cosmetic",
+    "pediatric": "Children",
+    "general": "General"
+  }
 }

@@ -1,1 +1,88 @@
-{}
+{
+  "title": "Payments (income)",
+  "subtitle": "Every shekel that came into the clinic",
+  "record": "Record payment",
+  "save": "Record payment",
+  "newTitle": "Record a payment",
+  "editTitle": "Edit payment",
+  "created": "Payment recorded",
+  "updated": "Payment saved",
+  "deleted": "Payment deleted",
+  "deleteTitle": "Delete this payment?",
+  "deleteBody": "The amount will be added back to what the patient owes and removed from the income totals.",
+  "prefilledHint": "Filled with what the patient still owes. Change it if they pay part.",
+  "searchPlaceholder": "Search by patient or note",
+  "allMethods": "All methods",
+  "range": "Period",
+  "emptyRange": "No payments in this period",
+  "method": {
+    "cash": "Cash",
+    "card": "Card",
+    "transfer": "Bank transfer",
+    "cheque": "Cheque"
+  },
+  "fields": {
+    "method": "Payment method",
+    "note": "Note",
+    "notePlaceholder": "For example: first instalment for the crown"
+  },
+  "balance": {
+    "charged": "Treatments billed",
+    "paid": "Paid",
+    "owes": "Still owes",
+    "credit": "Credit",
+    "settled": "Settled",
+    "plannedNote": "Treatment plan not billed yet:"
+  },
+  "list": {
+    "title": "Payments received",
+    "count_one": "{{count}} payment",
+    "count_other": "{{count}} payments",
+    "empty": "No payments yet",
+    "emptyBody": "When the patient pays, record it here so the balance stays right."
+  },
+  "statement": {
+    "button": "Statement",
+    "title": "Account statement",
+    "print": "Print",
+    "empty": "Nothing billed or paid yet",
+    "description": "Description",
+    "charge": "Charge",
+    "payment": "Payment",
+    "paymentLine": "Payment received",
+    "running": "Balance",
+    "totalCharges": "Total charges",
+    "totalPayments": "Total paid",
+    "balanceDue": "Balance due",
+    "plannedNote": "Treatment plan not included (not billed yet):"
+  },
+  "receipt": {
+    "print": "Print receipt",
+    "title": "Payment receipt",
+    "number": "Receipt no.",
+    "receivedFrom": "Received from",
+    "amount": "Amount received",
+    "remaining": "Remaining balance",
+    "signature": "Signature and stamp"
+  },
+  "print": {
+    "fileNo": "File no.",
+    "date": "Date",
+    "thanks": "Thank you. We wish you good health."
+  },
+  "kpi": {
+    "total": "Total received",
+    "count": "Number of payments",
+    "average": "Average payment",
+    "byMethod": "By payment method"
+  },
+  "outstanding": {
+    "title": "Still owed by patients",
+    "subtitle": "All patients, as of today",
+    "patients_one": "{{count}} patient",
+    "patients_other": "{{count}} patients",
+    "none": "No patient owes anything",
+    "lastVisit": "Last visit {{date}}",
+    "more": "{{count}} more in the patients list"
+  }
+}

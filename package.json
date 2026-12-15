@@ -61,6 +61,7 @@
     "@types/negotiator": "^0.6.4",
     "@types/node": "latest",
     "@types/react": "latest",
+    "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "latest",
     "eslint-config-next": "^16.1.6",
