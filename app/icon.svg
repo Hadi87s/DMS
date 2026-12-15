@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#6FE3C8"></stop>
+      <stop offset="1" stop-color="#0A7A69"></stop>
+    </linearGradient>
+  </defs>
+  <path d="M93 18 Q95.5 26 104 28.5 Q95.5 31 93 39 Q90.5 31 82 28.5 Q90.5 26 93 18 Z" fill="#22C4A8"></path>
+  <path d="M105 42 Q106.5 46.5 111 48 Q106.5 49.5 105 54 Q103.5 49.5 99 48 Q103.5 46.5 105 42 Z" fill="#4FD3BC"></path>
+  <path d="M74 16 Q48 40 30 76 L74 76 Z" fill="url(#sail)"></path>
+  <rect x="20" y="80" width="62" height="11" rx="5.5" fill="#0FB79A"></rect>
+  <rect x="31" y="95" width="40" height="11" rx="5.5" fill="#2C303A"></rect>
+</svg>

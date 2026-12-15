@@ -1,0 +1,242 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/* HeroUI v3 is CSS-first. Import order matters: tailwindcss first, then @heroui/styles. */
+
+/*
+ * ============================================================================
+ *  DESIGN TOKENS — the single source of truth for this app's look.
+ *  Change colors, roundness, and spacing here. Everything downstream follows.
+ * ============================================================================
+ */
+
+/* ── 1. COLORS ─────────────────────────────────────────────────────────────────
+ * Brand accent + focus/link. Change --accent (light AND .dark) to reskin. */
+:root,
+[data-theme='light'] {
+  --accent: oklch(0.697 0.129 175.7); /* Aurora Green #0FB79A */
+  --accent-foreground: oklch(0.985 0 0);
+  --focus: var(--accent);
+  --link: var(--accent);
+
+  /* Graphite Light — neutral system (Canvas/Surface/Subtle-fill/Border/Text/Muted). */
+  --background: oklch(0.985 0.001 286.4); /* Canvas #FAFAFB */
+  --surface: oklch(1.0 0.0 89.9); /* Surface #FFFFFF */
+  --overlay: var(--surface);
+  --surface-secondary: oklch(0.963 0.003 247.9); /* Subtle fill #F1F3F5 */
+  --border: oklch(0.931 0.006 264.5); /* Border #E6E8EC */
+  --foreground: oklch(0.2 0.01 268.2); /* Text #14161B */
+  --muted: oklch(0.562 0.016 268.4); /* Muted text #71757F */
+}
+
+.dark,
+[data-theme='dark'] {
+  --accent: oklch(0.697 0.129 175.7); /* Aurora Green #0FB79A */
+  --accent-foreground: oklch(0.985 0 0);
+  --focus: var(--accent);
+  --link: var(--accent);
+
+  /* Graphite Dark — neutral system (Void/Surface/Elevated/Border/Text/Muted). */
+  --background: oklch(0.158 0.007 258.4); /* Void #0B0D10 */
+  --surface: oklch(0.2 0.01 268.2); /* Surface #14161B */
+  --overlay: var(--surface);
+  --surface-secondary: oklch(0.244 0.014 267.0); /* Elevated #1D2027 */
+  --border: oklch(0.309 0.019 268.1); /* Border #2C303A */
+  --foreground: oklch(0.97 0.003 264.5); /* Text #F4F5F7 */
+  --muted: oklch(0.653 0.019 267.7); /* Muted text #8B909C */
+
+  /* Lift input fields above the surface so they pop. HeroUI ships --field-background
+     identical to --surface (both 21%) in dark mode, so inputs vanish into cards; in
+     light mode a drop-shadow separates them, but dark mode has none. --field-hover /
+     --field-focus derive from this, so they follow automatically. */
+  --field-background: oklch(0.27 0.006 285.89); /* was 21%, = surface; now ~27% */
+}
+
+/* ── 2. RADIUS ─────────────────────────────────────────────────────────────────
+ * ONE knob for roundness across the ENTIRE app. HeroUI v3 fans components across
+ * different multipliers of its base --radius (buttons ×3, chips/menus ×2, inputs
+ * ×1.5, …), so they never match. We collapse those multipliers onto a single
+ * value by redefining the derived tokens — every component that reads
+ * var(--radius-3xl)/2xl/xl/--field-radius now resolves to --app-radius.
+ *
+ *   →  Change --app-radius (below) and the whole system reshapes.  ←
+ */
+:root,
+[data-theme='light'],
+.dark,
+[data-theme='dark'] {
+  --app-radius: 0.5625rem; /* 9px — matches the input field */
+
+  --radius: 0.375rem; /* base scale for small controls (checkbox, scrollbar) only */
+  --field-radius: var(--app-radius); /* inputs, textfields, search */
+  --radius-xl: var(--app-radius); /* tooltip  (min(32px, radius-xl)) */
+  --radius-2xl: var(--app-radius); /* chips, menus */
+  --radius-3xl: var(--app-radius); /* buttons, pagination, cards, modals, popovers */
+}
+
+/*
+ * Compatibility color aliases.
+ * Our ported components + the landing page still reference a few shadcn-style class
+ * names. Map them onto HeroUI v3 tokens so `bg-card`, `text-muted-foreground`,
+ * `text-primary`, etc. resolve. (v3 already provides background/foreground/border/
+ * default/accent/muted/surface/overlay.)
+ */
+@theme inline {
+  --color-card: var(--surface);
+  --color-card-foreground: var(--surface-foreground);
+  --color-popover: var(--overlay);
+  --color-popover-foreground: var(--overlay-foreground);
+  --color-muted-foreground: var(--muted);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-foreground);
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--surface-foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent: var(--surface-secondary);
+}
+
+/* ── 3. SPACING & COMPONENT TWEAKS ─────────────────────────────────────────────
+ * App-wide component styling. HeroUI v3 exposes BEM classes per component
+ * (e.g. `.button`, `.card`, `.table__cell`) — each component's docs page lists them.
+ * This is where to tune per-component padding. */
+@layer components {
+  .button {
+    @apply font-medium;
+  }
+
+  /*
+   * Radius for interactive surfaces. The token retune (§2) covers components that
+   * reference the radius var directly (card, popover, modal, tooltip). But HeroUI
+   * ships PRE-COMPILED CSS where `@apply rounded-3xl/2xl` was already inlined to
+   * `calc(var(--radius) * N)`, so those can't see the retune — pin them here.
+   * In @layer components (not unlayered) so per-instance `rounded-full` utilities
+   * (e.g. the circular collapse toggle, icon buttons) still win.
+   */
+  .button,
+  .pagination__link,
+  .chip,
+  .tabs__tab,
+  .tabs__indicator,
+  .toggle-button {
+    border-radius: var(--app-radius);
+  }
+
+  /* Roomier data-grid rows (v3 default cell is px-4 py-3). */
+  .table__cell {
+    @apply py-4;
+  }
+  .table__column {
+    @apply py-3;
+  }
+
+  /* KPIGroup layout: `--kpi-cols` columns on ≥sm, a single column on mobile. */
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .kpi-grid {
+      grid-template-columns: repeat(var(--kpi-cols, 1), minmax(0, 1fr));
+    }
+  }
+}
+
+/*
+ * Menu / listbox item roundness. Popovers already inherit --app-radius (via the
+ * --radius-3xl retune above), but menu items sit inside 4px of popover padding, so
+ * we shrink them by 4px to keep the inner and outer corners concentric.
+ * Unlayered so it always wins over HeroUI's `rounded-2xl` default.
+ */
+.menu-item,
+.list-box-item {
+  border-radius: calc(var(--app-radius) - 4px);
+}
+
+/*
+ * Table hover/selected tints — OPAQUE equivalents of HeroUI's translucent defaults
+ * (bg-surface/40 and /10 over the --surface-secondary table root). Pinned/sticky columns
+ * must be opaque to occlude the cells scrolling underneath them; a translucent tint lets
+ * that content bleed through on hover. The same rule applies to every cell, so all columns
+ * stay identical. Unlayered so it wins over HeroUI's @layer components rule.
+ */
+.table__row:hover .table__cell,
+.table__row[data-hovered='true'] .table__cell {
+  background-color: color-mix(in oklab, var(--surface) 40%, var(--surface-secondary));
+}
+.table__row[data-selected='true'] .table__cell {
+  background-color: color-mix(in oklab, var(--surface) 10%, var(--surface-secondary));
+}
+
+/*
+ * Overlay width fix. HeroUI's drawer/modal backdrop + positioning wrapper use `w-full`
+ * (width: 100%), which excludes the scrollbar gutter that scroll-lock reserves when an
+ * overlay opens — leaving a thin gap on the right (and a slightly off-center modal).
+ * `100vw` includes that gutter, so backdrops cover edge-to-edge and the drawer panel sits
+ * flush against the screen edge. Unlayered so it wins over HeroUI's @layer components rule.
+ */
+.drawer__backdrop,
+.drawer__content,
+.modal__backdrop,
+.modal__content,
+.alert-dialog__backdrop,
+.alert-dialog__content {
+  width: 100vw;
+}
+
+/*
+ * Overlay scroll-lock gap fix. When an overlay opens, React Aria hides the page scrollbar
+ * by setting `overflow: hidden` on <html> AND reserving the scrollbar's width (via
+ * `scrollbar-gutter: stable` on modern browsers, else `padding-right`) so the page doesn't
+ * shift. But because <html> is `overflow: hidden`, that reserved gutter confines the fixed
+ * backdrop/drawer to `window − scrollbarWidth` — leaving a thin gap on the right that no
+ * width value can escape. Cancelling the reservation lets overlays cover the full window.
+ * (The scrollbar is hidden during lock, so the tiny reflow sits behind the backdrop.)
+ * `!important` overrides React Aria's inline styles on <html>.
+ */
+html {
+  scrollbar-gutter: auto !important;
+  padding-right: 0 !important;
+}
+
+/* ── Global app styles ─────────────────────────────────────────────────────────── */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Safety-net alias: some components still read the bare --font var directly */
+  --font: var(--font-body), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), var(--font-body), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Hide-scrollbar utility used by the sidebar nav. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Route progress bar (nprogress-style). */
+#nprogress {
+  pointer-events: none;
+}
+#nprogress .bar {
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: 100%;
+  z-index: 2000;
+  position: fixed;
+  background-color: var(--accent);
+}
