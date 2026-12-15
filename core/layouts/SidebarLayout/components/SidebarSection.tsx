@@ -1,5 +1,6 @@
 'use client'
 
+import type { SidebarNavItems } from '@/core/layouts/types'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -111,7 +112,7 @@ export default function SidebarSectionItem({ item }: Props) {
       <NavCollapseGrid isHidden={itemsHidden}>
         {/* flex-col guarantees items always stack vertically, regardless of ancestor layout */}
         <div className="flex flex-col" style={{ overflow: 'hidden' }}>
-          <NavItems items={item.items as any} depth={0} stagger={false} />
+          <NavItems items={item.items as SidebarNavItems} depth={0} stagger={false} />
         </div>
       </NavCollapseGrid>
     </div>

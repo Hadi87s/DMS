@@ -12,18 +12,19 @@
  */
 import { useMemo } from 'react'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
-import { useSettings } from '@/core/hooks/useSettings'
+import { useTheme } from 'next-themes'
 
 export default function MuiChartsThemeProvider({ children }: { children: React.ReactNode }) {
-  const { settings } = useSettings()
-  const isDark = settings.mode === 'dark' || settings.mode === 'semi-dark'
+  // Follow the real theme (next-themes toggles the .dark class), not a separate setting.
+  const { resolvedTheme } = useTheme()
+  const isDark = resolvedTheme === 'dark'
 
   const theme = useMemo(
     () =>
       createTheme({
         palette: {
           mode: isDark ? 'dark' : 'light',
-          primary: { main: '#0FB79A' },
+          primary: { main: '#0F6B5C' },
           secondary: { main: '#00d0ff' },
           success: { main: '#11c28b' },
           info: { main: '#55adff' },
@@ -31,8 +32,8 @@ export default function MuiChartsThemeProvider({ children }: { children: React.R
           error: { main: '#ff4d4f' },
           divider: isDark ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.08)',
           background: {
-            default: isDark ? '#0c0c0c' : '#f6f8fc',
-            paper: isDark ? '#161616' : '#ffffff'
+            default: isDark ? '#14130f' : '#f7f6f2',
+            paper: isDark ? '#1c1b17' : '#ffffff'
           },
           text: {
             primary: isDark ? 'rgba(230,235,255,0.92)' : '#0f1117',

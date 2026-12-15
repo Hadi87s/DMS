@@ -8,7 +8,7 @@
     "prebuild": "node scripts/build-icons.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --fix \"./**/*.{js,jsx,ts,tsx}\"",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md,mdx}\"",
     "db:generate": "drizzle-kit generate",
