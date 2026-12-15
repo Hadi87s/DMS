@@ -54,7 +54,7 @@ export default function SidebarLogo({ appName = '' }: SidebarLogoProps) {
             transition={{ duration: 0.18, ease: 'easeInOut' }}
             style={{ flex: 1, minWidth: 0, overflow: 'hidden' }}
           >
-            <p className="text-sm font-semibold truncate" style={{ fontFamily: 'var(--font-heading)' }}>{appName}</p>
+            <p className="text-sm font-semibold truncate" style={{ fontFamily: 'var(--font-heading)' }}><bdi>{appName}</bdi></p>
             {cmdKey && (
               <span className="text-xs text-muted truncate block">{t('nav.searchHint', { key: cmdKey })}</span>
             )}

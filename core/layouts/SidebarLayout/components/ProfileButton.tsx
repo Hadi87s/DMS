@@ -58,7 +58,7 @@ export default function ProfileButton() {
                     exit={{ opacity: 0, transition: { duration: 0.1 } }}
                     style={{ overflow: 'hidden', minWidth: 0, flex: 1 }}
                   >
-                    <p className="text-sm font-semibold truncate text-start">{name}</p>
+                    <p className="text-sm font-semibold truncate text-start"><bdi>{name}</bdi></p>
                     <p className="text-xs text-muted truncate text-start">{roleLabel}</p>
                   </motion.div>
                 )}
@@ -86,7 +86,7 @@ export default function ProfileButton() {
           <Dropdown.Menu aria-label={t('nav.profileMenu')} className="min-w-[210px]" onAction={handleAction}>
             <Dropdown.Section>
               <Header className="px-2 pt-1 pb-2">
-                <p className="text-sm font-semibold truncate">{name}</p>
+                <p className="text-sm font-semibold truncate"><bdi>{name}</bdi></p>
                 <p className="text-xs text-muted truncate">{email}</p>
               </Header>
               <Dropdown.Item id="profile" className="py-2 gap-2">

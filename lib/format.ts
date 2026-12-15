@@ -80,8 +80,9 @@ export function fileNo(id: number) {
 /** Initials for avatars: "سارة عودة" → "سع", "Sara Odeh" → "SO". */
 export function initials(name: string) {
   return name
-    .split(/\s+/)
-    .filter(Boolean)
+    .split(/[\s-]+/)
+    // skip titles ("د.", "Dr.") and anything that isn't a word
+    .filter(w => w && !/\.$/.test(w) && /^\p{L}/u.test(w))
     .slice(0, 2)
     .map(w => w[0])
     .join('')

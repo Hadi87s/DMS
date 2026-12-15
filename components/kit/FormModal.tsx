@@ -41,7 +41,7 @@ export default function FormModal({
             <form onSubmit={onSubmit} noValidate className='contents'>
               <Modal.CloseTrigger />
               <Modal.Header>
-                <Modal.Heading className='text-xl font-medium' style={{ fontFamily: 'var(--font-heading)' }}>
+                <Modal.Heading className='pe-8 text-xl font-medium' style={{ fontFamily: 'var(--font-heading)' }}>
                   {title}
                 </Modal.Heading>
                 {description && <p className='text-sm text-muted'>{description}</p>}
