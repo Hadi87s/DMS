@@ -1,1 +1,65 @@
-{}
+{
+  "title": "Expenses",
+  "subtitle": "Everything the clinic pays for: supplies, equipment, lab, rent and more",
+  "new": "Record expense",
+  "newTitle": "New expense",
+  "newHint": "Record any money the clinic spent, like buying supplies or a new device.",
+  "editTitle": "Edit expense",
+  "created": "Expense recorded",
+  "updated": "Changes saved",
+  "deleted": "Expense deleted",
+  "deleteTitle": "Delete this expense?",
+  "deleteBody": "The {{category}} expense of {{amount}} will be deleted for good, and the analytics will change.",
+  "searchPlaceholder": "Search description or vendor…",
+  "allCategories": "All categories",
+  "empty": "No expenses in this period",
+  "emptyCategory": "No expenses of this kind in this period",
+  "emptyBody": "When you buy something for the clinic or pay a bill, record it here to see where the money goes.",
+  "filteredTotal": "{{category}} total ({{count}} expenses):",
+  "fields": {
+    "category": "Category",
+    "vendor": "Vendor / paid to",
+    "vendorPlaceholder": "e.g. dental depot, electricity company",
+    "description": "Description",
+    "descriptionPlaceholder": "What did you buy or pay for?"
+  },
+  "categories": {
+    "supplies": "Dental supplies",
+    "equipment": "Equipment",
+    "lab": "Dental lab",
+    "rent": "Rent",
+    "utilities": "Utilities",
+    "salaries": "Salaries",
+    "maintenance": "Maintenance",
+    "marketing": "Marketing",
+    "other": "Other"
+  },
+  "categoryHints": {
+    "supplies": "Fillings, anaesthetic, gloves, sterilisation",
+    "equipment": "Chair, X-ray unit, instruments",
+    "lab": "Crowns, dentures, prosthetics",
+    "rent": "Monthly clinic rent",
+    "utilities": "Electricity, water, phone and internet bills",
+    "salaries": "Assistant's or other wages",
+    "maintenance": "Repairs to devices and the clinic",
+    "marketing": "Ads, signs, social media",
+    "other": "Anything else"
+  },
+  "kpi": {
+    "total": "Total spent",
+    "entries_one": "{{count}} expense",
+    "entries_other": "{{count}} expenses",
+    "entries_zero": "No expenses",
+    "vsPrevious": "vs the previous period",
+    "allTimeHint": "Pick a period to compare",
+    "biggest": "Biggest category",
+    "shareOfTotal": "{{pct}} of the total",
+    "previous": "Previous period"
+  },
+  "breakdown": {
+    "title": "By category",
+    "takeaway": "{{category}} is the biggest item: {{pct}} of spending.",
+    "hint": "How spending splits across categories.",
+    "empty": "No expenses to show"
+  }
+}
