@@ -1,1 +1,110 @@
-{}
+{
+  "title": "X-rays & photos",
+  "upload": "Upload",
+  "images_zero": "No images",
+  "images_one": "{{count}} image",
+  "images_two": "{{count}} images",
+  "images_few": "{{count}} images",
+  "images_many": "{{count}} images",
+  "images_other": "{{count}} images",
+  "kinds": {
+    "panoramic": "Panoramic",
+    "periapical": "Periapical",
+    "bitewing": "Bitewing",
+    "cephalometric": "Cephalometric",
+    "cbct": "CBCT",
+    "photo": "Photo",
+    "other": "Other"
+  },
+  "kindHints": {
+    "panoramic": "Both jaws",
+    "periapical": "One or two teeth with roots",
+    "bitewing": "Decay between teeth",
+    "cephalometric": "Side view of the head (ortho)",
+    "cbct": "3D scan",
+    "photo": "Regular photo of the mouth or face",
+    "other": "Any other image"
+  },
+  "drop": {
+    "title": "Drag X-rays here",
+    "or": "or",
+    "choose": "Choose files",
+    "gallery": "Choose from gallery",
+    "camera": "Take a photo",
+    "hint": "JPG, PNG or WEBP. Images are shrunk automatically before upload.",
+    "paste": "You can also paste a copied image with Ctrl+V",
+    "release": "Drop the images here to upload"
+  },
+  "empty": {
+    "title": "No X-rays or photos yet",
+    "body": "Upload an X-ray from the computer, or take a photo of it with your phone and upload it straight to the patient file."
+  },
+  "fields": {
+    "kind": "Type",
+    "takenAt": "Date taken",
+    "teeth": "Teeth",
+    "teethAdd": "Mark teeth (optional)",
+    "teethHide": "Hide tooth chart",
+    "note": "Note",
+    "notePlaceholder": "e.g. before root canal"
+  },
+  "uploader": {
+    "title": "Save images to the patient file",
+    "titleOne": "Save image to the patient file",
+    "sameDetails": "The same details apply to all images. You can edit each one later.",
+    "save": "Upload",
+    "retry": "Try again",
+    "addMore": "Add images",
+    "remove": "Remove",
+    "preparing": "Preparing…",
+    "ready": "Ready to upload",
+    "uploading": "Uploading",
+    "done": "Uploaded",
+    "failed": "Upload failed",
+    "saved": "Images saved to the patient file",
+    "savedOne": "Image saved to the patient file",
+    "someFailed": "Some images were not uploaded. Check the connection, then press Try again.",
+    "nothing": "No valid images to upload",
+    "skipped": "Skipped “{{name}}”: not an image"
+  },
+  "errors": {
+    "tooBig": "The image is too large, even after shrinking",
+    "badType": "This file is not an image. Use JPG, PNG or WEBP",
+    "decode": "Couldn't open this image. Try saving it as JPG",
+    "noFile": "No image was chosen",
+    "load": "Couldn't load the images",
+    "image": "Couldn't show the image"
+  },
+  "gallery": {
+    "all": "All",
+    "teeth": "Teeth",
+    "open": "Open image"
+  },
+  "viewer": {
+    "position": "{{n}} of {{total}}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to screen",
+    "actual": "Actual size",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "invert": "Invert",
+    "reset": "Reset",
+    "adjust": "Adjust image",
+    "download": "Download original",
+    "edit": "Edit details",
+    "next": "Next image",
+    "prev": "Previous image",
+    "close": "Close",
+    "hint": "Drag to move, use the mouse wheel or two fingers to zoom"
+  },
+  "edit": {
+    "title": "Edit image details",
+    "saved": "Details saved"
+  },
+  "delete": {
+    "title": "Delete this image?",
+    "body": "It will be removed from the patient file for good and cannot be restored.",
+    "done": "Image deleted"
+  }
+}

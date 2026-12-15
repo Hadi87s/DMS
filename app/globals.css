@@ -294,3 +294,11 @@ html[lang='ar'] .uppercase {
   position: fixed;
   background-color: var(--accent);
 }
+
+/* RTL: HeroUI pins dialog close buttons to the right; follow the reading direction instead. */
+.modal__close-trigger,
+.drawer__close-trigger,
+.alert-dialog__close-trigger {
+  right: auto;
+  inset-inline-end: 1rem;
+}
